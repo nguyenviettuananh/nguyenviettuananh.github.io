@@ -1,0 +1,7 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -workspace /Users/tuananh/my-working-space/os/pilates/apps/mobile/ios/LumenPilates.xcworkspace -configuration Debug -scheme LumenPilates -destination id=C7A3A868-3376-441C-B9F5-BA91720CE324 COCOAPODS_PARALLEL_CODE_SIGN=true COMPILER_INDEX_STORE_ENABLE=NO
+
+Build settings from command line:
+    COCOAPODS_PARALLEL_CODE_SIGN = true
+    COMPILER_INDEX_STORE_ENABLE = NO
+

@@ -1,0 +1,1023 @@
+
+> vietnam-boutique-fitness-studio-os@0.1.0 testing:mobile:ios:native /Users/tuananh/my-working-space/os/pilates
+> pnpm --filter @pilates/mobile testing:ios:native
+
+
+> @pilates/mobile@1.0.0 testing:ios:native /Users/tuananh/my-working-space/os/pilates/apps/mobile
+> bash scripts/build-ios-native.sh
+
+- Clearing ios
+✔ Cleared ios code
+- Creating native directory (./ios)
+✔ Created native directory
+- Updating package.json
+✔ Updated package.json
+- Running prebuild
+✔ Finished prebuild
+- Installing CocoaPods...
+✔ Installed CocoaPods
+› Planning build
+› Executing react-native Pods/hermes-engine » [CP-User] [Hermes] Replace Hermes for the right configuration, if needed
+› Executing react-native Pods/ReactNativeDependencies » [CP-User] [RNDeps] Replace React Native Dependencies for the right configuration, if needed
+› Copying   EXConstants/ExpoConstants_privacy.bundle/PrivacyInfo.xcprivacy ➜ ../../node_modules/.pnpm/expo-constants@56.0.15_expo@56.0.4_@babel+core@7.29.0_@expo+dom-webview@56.0.5_react-dom@19.2_pa3idwem4lm6mkgsbmo3mtwwoi/node_modules/expo-constants/ios/PrivacyInfo.xcprivacy
+› Preparing Pods/EXConstants-ExpoConstants_privacy » ResourceBundle-ExpoConstants_privacy-EXConstants-Info.plist
+› Preparing Pods/React-cxxreact-React-cxxreact_privacy » ResourceBundle-React-cxxreact_privacy-React-cxxreact-Info.plist
+› Copying   React-cxxreact/React-cxxreact_privacy.bundle/PrivacyInfo.xcprivacy ➜ ../../node_modules/.pnpm/react-native@0.85.3_@babel+core@7.29.0_@types+react@19.2.15_react@19.2.3/node_modules/react-native/ReactCommon/cxxreact/PrivacyInfo.xcprivacy
+› Preparing Pods/React-Core-React-Core_privacy » ResourceBundle-React-Core_privacy-React-Core-Info.plist
+› Copying   React-Core/React-Core_privacy.bundle/PrivacyInfo.xcprivacy ➜ ../../node_modules/.pnpm/react-native@0.85.3_@babel+core@7.29.0_@types+react@19.2.15_react@19.2.3/node_modules/react-native/React/Resources/PrivacyInfo.xcprivacy
+› Preparing Pods/ExpoFileSystem-ExpoFileSystem_privacy » ResourceBundle-ExpoFileSystem_privacy-ExpoFileSystem-Info.plist
+› Preparing expo-constants Pods/EXConstants-EXConstants » ResourceBundle-EXConstants-EXConstants-Info.plist
+› Creating  Pods/ExpoFileSystem-ExpoFileSystem_privacy » ExpoFileSystem_privacy.bundle
+› Creating  Pods/React-cxxreact-React-cxxreact_privacy » React-cxxreact_privacy.bundle
+› Creating  Pods/React-Core-React-Core_privacy » React-Core_privacy.bundle
+› Creating  Pods/EXConstants-ExpoConstants_privacy » ExpoConstants_privacy.bundle
+› Creating  expo-constants Pods/EXConstants-EXConstants » EXConstants.bundle
+› Executing react-native Pods/ReactNativeDependencies » [CP] Copy XCFrameworks
+› Executing react-native Pods/hermes-engine » [CP] Copy XCFrameworks
+› Executing react-native Pods/React-Core-prebuilt » [CP-User] [RNCore] Replace React Native Core for the right configuration, if needed
+› Executing react-native Pods/React-Core-prebuilt » [CP] Copy XCFrameworks
+› Executing expo-modules-jsi Pods/ExpoModulesJSI » [CP-User] Build ExpoModulesJSI xcframework
+› Executing react-native Pods/React-RCTFBReactNativeSpec » [CP-User] [RN]Check FBReactNativeSpec
+› Executing @pilates/mobile Pods/ReactCodegen » [CP-User] Generate Specs
+› Executing @pilates/mobile Pods/ReactCodegen » [Expo] Remove duplicate codegen output
+› Compiling @pilates/mobile Pods/ReactCodegen » RCTThirdPartyComponentsProvider.mm
+› Compiling @pilates/mobile Pods/ReactCodegen » RCTUnstableModulesRequiringMainQueueSetupProvider.mm
+› Compiling @pilates/mobile Pods/ReactCodegen » RCTModuleProviders.mm
+› Compiling @pilates/mobile Pods/ReactCodegen » RCTModulesConformingToProtocolsProvider.mm
+› Compiling @pilates/mobile Pods/ReactAppDependencyProvider » RCTAppDependencyProvider.mm
+› Compiling @pilates/mobile Pods/ReactCodegen » ReactCodegen-dummy.m
+› Compiling @pilates/mobile Pods/ReactAppDependencyProvider » ReactAppDependencyProvider-dummy.m
+› Packaging @pilates/mobile Pods/ReactCodegen » libReactCodegen.a
+› Packaging @pilates/mobile Pods/ReactAppDependencyProvider » libReactAppDependencyProvider.a
+› Compiling @expo/log-box Pods/ExpoLogBox » ExpoRedBoxSwap.mm
+› Compiling @expo/log-box Pods/ExpoLogBox » ExpoLogBox-dummy.m
+› Packaging @expo/log-box Pods/ExpoLogBox » libExpoLogBox.a
+› Executing @expo/log-box Pods/ExpoLogBox » Copy generated compatibility header
+› Executing expo-modules-jsi Pods/ExpoModulesJSI » [CP] Copy XCFrameworks
+› Executing expo-modules-core Pods/ExpoModulesCore » [CP-User] [Expo] Resolve ExpoModulesCore dSYM source maps
+› Executing expo-modules-core Pods/ExpoModulesCore » [CP-User] [Expo] Switch ExpoModulesCore XCFramework for build configuration
+› Executing expo-modules-core Pods/ExpoModulesCore » [CP] Copy XCFrameworks
+› Executing expo-modules-core Pods/ExpoModulesWorklets » [CP-User] [Expo] Resolve ExpoModulesWorklets dSYM source maps
+› Executing expo-font Pods/ExpoFont » [CP-User] [Expo] Resolve ExpoFont dSYM source maps
+› Executing expo-file-system Pods/ExpoFileSystem » [CP-User] [Expo] Resolve ExpoFileSystem dSYM source maps
+› Executing expo-constants Pods/EXConstants » [CP-User] Generate app.config for prebuilt Constants.manifest
+› Executing expo-modules-core Pods/ExpoModulesWorklets » [CP-User] [Expo] Switch ExpoModulesWorklets XCFramework for build configuration
+› Executing expo-font Pods/ExpoFont » [CP-User] [Expo] Switch ExpoFont XCFramework for build configuration
+› Executing expo-file-system Pods/ExpoFileSystem » [CP-User] [Expo] Switch ExpoFileSystem XCFramework for build configuration
+› Executing expo-modules-core Pods/ExpoModulesWorklets » [CP] Copy XCFrameworks
+› Executing expo-font Pods/ExpoFont » [CP] Copy XCFrameworks
+› Compiling expo Pods/Expo » ExpoReactNativeFactory.mm
+› Compiling expo Pods/Expo » EXReactRootViewFactory.mm
+› Compiling expo-keep-awake Pods/ExpoKeepAwake » ExpoKeepAwake-dummy.m
+› Compiling expo-asset Pods/ExpoAsset » ExpoAsset-dummy.m
+› Packaging expo-keep-awake Pods/ExpoKeepAwake » libExpoKeepAwake.a
+› Packaging expo-asset Pods/ExpoAsset » libExpoAsset.a
+› Executing expo-file-system Pods/ExpoFileSystem » [CP] Copy XCFrameworks
+› Executing expo-keep-awake Pods/ExpoKeepAwake » Copy generated compatibility header
+› Executing expo-asset Pods/ExpoAsset » Copy generated compatibility header
+› Compiling expo Pods/Expo » Expo-dummy.m
+› Compiling @expo/dom-webview Pods/ExpoDomWebView » ExpoDomWebView-dummy.m
+› Compiling expo-constants Pods/EXConstants » EXConstantsInstallationIdProvider.m
+› Packaging @expo/dom-webview Pods/ExpoDomWebView » libExpoDomWebView.a
+› Compiling expo-constants Pods/EXConstants » EXConstants-dummy.m
+› Executing @expo/dom-webview Pods/ExpoDomWebView » Copy generated compatibility header
+› Compiling expo-constants Pods/EXConstants » EXConstantsService.m
+› Packaging expo-constants Pods/EXConstants » libEXConstants.a
+› Executing expo-constants Pods/EXConstants » Copy generated compatibility header
+› Compiling expo Pods/Expo » EXAppDelegatesLoader.m
+› Compiling expo Pods/Expo » EXLegacyAppDelegateWrapper.m
+› Compiling expo Pods/Expo » EXAppDefinesLoader.m
+› Packaging expo Pods/Expo » libExpo.a
+› Executing expo Pods/Expo » Copy generated compatibility header
+› Compiling Pods/Pods-LumenPilates » Pods-LumenPilates-dummy.m
+› Packaging Pods/Pods-LumenPilates » libPods-LumenPilates.a
+› Executing LumenPilates » [CP] Check Pods Manifest.lock
+› Executing LumenPilates » [Expo] Configure project
+› Linking   LumenPilates » __preview.dylib
+› Copying   ios/LumenPilates/Supporting/Expo.plist ➜ ./Expo.plist
+› Compiling LumenPilates » SplashScreen.storyboard
+› Copying   ./PrivacyInfo.xcprivacy ➜ ios/LumenPilates/PrivacyInfo.xcprivacy
+› Compiling LumenPilates » LumenPilates_vers.c
+› Linking   LumenPilates » LumenPilates.debug.dylib
+
+⚠️  (ios/LumenPilates.xcodeproj:)
+
+
+ignoring duplicate libraries: '-lc++'
+(warning truncated)
+› Linking   LumenPilates » LumenPilates
+› Generating debug LumenPilates » LumenPilates.app.dSYM
+› Preparing LumenPilates » Info.plist
+› Executing LumenPilates » Bundle React Native code and images
+› Generating debug LumenPilates » LumenPilates.app.dSYM
+› Executing LumenPilates » [CP] Copy Pods Resources
+› Executing LumenPilates » [CP] Embed Pods Frameworks
+› Signing   LumenPilates » LumenPilates.debug.dylib
+› Signing   LumenPilates » __preview.dylib
+› Signing   LumenPilates » LumenPilates.app
+› Creating  LumenPilates » LumenPilates.app
+› Build Succeeded
+
+› 0 error(s), and 1 warning(s)
+
+Expo Autolinking module resolution enabled
+Starting Metro Bundler
+
+Waiting on http://localhost:8081
+› Installing /Users/tuananh/Library/Developer/Xcode/DerivedData/LumenPilates-fgcirnqcywqudkdtpvrwrbelemkg/Build/Products/Debug-iphonesimulator/LumenPilates.app
+› Installing on iPhone 17 Pro
+› Opening on iPhone 17 Pro (com.lumenpilates.testing)
+› Opening com.lumenpilates.testing://expo-development-client/?url=http%3A%2F%2F192.168.1.16%3A8081 on iPhone 17 Pro
+› Opening the iOS simulator, this might take a moment.
+
+› Logs for your project will appear below.
+iOS Bundled 1011ms apps/mobile/index.ts (707 modules)
+ WARN  SafeAreaView has been deprecated and will be removed in a future release. Please use 'react-native-safe-area-context' instead. See https://github.com/AppAndFlow/react-native-safe-area-context
+[libapp_launch_measurement.dylib] Failed to send CA Event for app launch
+measurements for ca_event_type: 0 event_name:
+com.apple.app_launch_measurement.FirstFramePresentationMetric
+[libapp_launch_measurement.dylib] Failed to send CA Event for app launch
+measurements for ca_event_type: 1 event_name:
+com.apple.app_launch_measurement.ExtendedLaunchMetrics
+[Foundation] NSBundle (null) initWithPath failed because the resolved path is
+empty or nil
+[XCTAutomationSupport] XCTAS Error: XCTAutomationSupportErrorUnknownElement:
+Error getting main window Unknown kAXError value -25218
+[XCTAutomationSupport] XCTAS Error: Error
+Domain=com.apple.dt.xctest.automation-support.error Code=8 "Error getting main
+window Unknown kAXError value -25218" UserInfo={NSLocalizedDescription=Error
+getting main window Unknown kAXError value -25218}
+[XCTAutomationSupport] XCTAS Error: Error
+Domain=com.apple.dt.xctest.automation-support.error Code=8 "Error getting main
+window Unknown kAXError value -25218" UserInfo={NSLocalizedDescription=Error
+getting main window Unknown kAXError value -25218}
+iOS Bundled 35ms apps/mobile/index.ts (1 module)
+ WARN  SafeAreaView has been deprecated and will be removed in a future release. Please use 'react-native-safe-area-context' instead. See https://github.com/AppAndFlow/react-native-safe-area-context
+[Foundation] NSBundle (null) initWithPath failed because the resolved path is
+empty or nil
+[UIKitCore] RCTScrollViewComponentView implements focusItemsInRect: - caching
+for linear focus movement is limited as long as this view is on screen.
+[UIKitCore] UIKeyboardLayoutStar implements focusItemsInRect: - caching for
+linear focus movement is limited as long as this view is on screen.
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1240ce340 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1240ce340 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1240ced30 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1240ced30 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1240ce280 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1240ce280 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1240ced30 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1240ced30 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1240ce280 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1240ce280 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1240ced30 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1240ced30 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1240ce280 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1240ce280 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1240ced30 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1240ced30 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1240ce280 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1240ce280 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[TextInputUI] Result accumulator timeout: 0.250000, exceeded.
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x122fad590 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x122fad590 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x11ff596e0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x11ff596e0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x11ff591d0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x11ff591d0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x122fad590 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x122fad590 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1241f36f0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1241f36f0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1241f15f0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1241f15f0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x11fffa9d0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x11fffa9d0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x122fafde0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x122fafde0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1241f15f0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1241f15f0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x124388f00 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x124388f00 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x124388ba0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x124388ba0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x124388f00 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x124388f00 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x124388ba0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x124388ba0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x124388f00 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x124388f00 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x124388ba0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x124388ba0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x124388f00 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x124388f00 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x124388f00 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x124388f00 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243885a0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243885a0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[RemoteTextInput] -[RTIInputSystemClient
+remoteTextInputSessionWithID:performInputOperation:]  perform input operation
+requires a valid sessionID. inputModality = Keyboard, inputOperation = <null
+selector>, customInfoType = UIEmojiSearchOperations
+[RemoteTextInput] -[RTIInputSystemClient
+remoteTextInputSessionWithID:performInputOperation:]  perform input operation
+requires a valid sessionID. inputModality = Keyboard, inputOperation = <null
+selector>, customInfoType = UIEmojiSearchOperations
+[RemoteTextInput] -[RTIInputSystemClient
+remoteTextInputSessionWithID:performInputOperation:]  perform input operation
+requires a valid sessionID. inputModality = Keyboard, inputOperation = <null
+selector>, customInfoType = UIEmojiSearchOperations
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x11feeb300 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x11feeb300 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1241f0f90 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1241f0f90 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1241f3330 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1241f3330 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1241f3bd0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1241f3bd0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1241f17a0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1241f17a0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x12418bd80 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x12418bd80 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x12418b840 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x12418b840 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x12418b750 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x12418b750 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x12418b750 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x12418b750 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a4060 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a4060 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a4c90 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a4c90 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a4060 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a4060 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a4c90 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a4c90 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a4ba0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a4ba0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a4ba0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a4ba0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a4ff0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a4ff0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a4ba0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a4ba0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a4ba0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a4ba0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[TextInputUI] Result accumulator timeout: 0.250000, exceeded.
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a6820 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a6820 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a6820 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a6820 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a66d0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a66d0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a6820 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a6820 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a6820 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a6820 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a66a0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a66a0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a6820 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a6820 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a6820 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a6820 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[CoreHaptics]        CHHapticPattern.mm:487   +[CHHapticPattern
+patternForKey:error:]: Failed to read pattern library data: Error
+Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist”
+couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a6850 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[UIKitCore] <_UIKBFeedbackGenerator: 0x10825a280>: Error creating
+CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file
+“hapticpatternlibrary.plist” couldn’t be opened because there is no such file."
+UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist,
+NSUnderlyingError=0x1243a6850 {Error Domain=NSPOSIXErrorDomain Code=2 "No such
+file or directory"}}
+[RemoteTextInput] -[RTIInputSystemClient
+remoteTextInputSessionWithID:performInputOperation:]  perform input operation
+requires a valid sessionID. inputModality = Keyboard, inputOperation = <null
+selector>, customInfoType = UIEmojiSearchOperations
+[RemoteTextInput] -[RTIInputSystemClient
+remoteTextInputSessionWithID:performInputOperation:]  perform input operation
+requires a valid sessionID. inputModality = Keyboard, inputOperation = <null
+selector>, customInfoType = UIEmojiSearchOperations
+[RemoteTextInput] -[RTIInputSystemClient
+remoteTextInputSessionWithID:performInputOperation:]  perform input operation
+requires a valid sessionID. inputModality = Keyboard, inputOperation = <null
+selector>, customInfoType = UIEmojiSearchOperations
+[RemoteTextInput] -[RTIInputSystemClient
+remoteTextInputSessionWithID:performInputOperation:]  perform input operation
+requires a valid sessionID. inputModality = Keyboard, inputOperation = <null
+selector>, customInfoType = UIEmojiSearchOperations
+[RemoteTextInput] -[RTIInputSystemClient
+remoteTextInputSessionWithID:performInputOperation:]  perform input operation
+requires a valid sessionID. inputModality = Keyboard, inputOperation = <null
+selector>, customInfoType = UIEmojiSearchOperations
+[RemoteTextInput] -[RTIInputSystemClient
+remoteTextInputSessionWithID:performInputOperation:]  perform input operation
+requires a valid sessionID. inputModality = Keyboard, inputOperation = <null
+selector>, customInfoType = UIEmojiSearchOperations
+[RemoteTextInput] -[RTIInputSystemClient
+remoteTextInputSessionWithID:performInputOperation:]  perform input operation
+requires a valid sessionID. inputModality = Keyboard, inputOperation = <null
+selector>, customInfoType = UIEmojiSearchOperations
+[RemoteTextInput] -[RTIInputSystemClient
+remoteTextInputSessionWithID:performInputOperation:]  perform input operation
+requires a valid sessionID. inputModality = Keyboard, inputOperation = <null
+selector>, customInfoType = UIEmojiSearchOperations
+[RemoteTextInput] -[RTIInputSystemClient
+remoteTextInputSessionWithID:performInputOperation:]  perform input operation
+requires a valid sessionID. inputModality = Keyboard, inputOperation = <null
+selector>, customInfoType = UIEmojiSearchOperations
+[UIKitCore] RCTScrollViewComponentView implements focusItemsInRect: - caching
+for linear focus movement is limited as long as this view is on screen.

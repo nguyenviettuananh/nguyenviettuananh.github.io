@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Native Full Flow Evidence</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f1eb;
+      --paper: #fffdf8;
+      --ink: #1f1b18;
+      --muted: #6f655c;
+      --line: #ddd4ca;
+      --red: #6f1111;
+      --green: #20745a;
+      --blue: #2e5b94;
+      --amber: #986c18;
+      --shadow: 0 10px 28px rgba(36, 24, 12, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(244, 241, 235, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    h1 { margin: 0; font-size: 24px; letter-spacing: 0; }
+    .subtitle { margin: 4px 0 0; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    main { max-width: 1180px; margin: 0 auto; padding: 22px 24px 56px; }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .summary-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .summary-card h2 { margin: 0 0 8px; font-size: 16px; }
+    .summary-card p { margin: 0; color: var(--muted); }
+    .step {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      margin: 0 0 16px;
+      box-shadow: var(--shadow);
+    }
+    .step-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+    .step-num {
+      min-width: 42px;
+      color: var(--red);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+    .step h2 { margin: 0; font-size: 20px; }
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+    .shot-card {
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #faf7f0;
+      overflow: hidden;
+    }
+    .shot-card.green { border-top: 4px solid var(--green); }
+    .shot-card.blue { border-top: 4px solid var(--blue); }
+    .shot-card.amber { border-top: 4px solid var(--amber); }
+    .shot-button {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+    }
+    .shot-button img {
+      display: block;
+      width: 100%;
+      max-width: 190px;
+      height: 260px;
+      margin: 0 auto;
+      object-fit: contain;
+      background: #120807;
+      border-radius: 6px;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    figcaption {
+      padding: 10px 12px 12px;
+      border-top: 1px solid var(--line);
+    }
+    figcaption strong { display: block; font-size: 14px; }
+    figcaption span { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .log-list { margin: 8px 0 0; padding-left: 18px; }
+    .log-list a { color: var(--red); font-weight: 700; }
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(10, 8, 7, 0.78);
+    }
+    .modal.open { display: flex; }
+    .modal-panel {
+      max-width: min(96vw, 980px);
+      max-height: 94vh;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+    .modal img {
+      max-width: 100%;
+      max-height: 86vh;
+      object-fit: contain;
+      background: #120807;
+      border-radius: 8px;
+      box-shadow: 0 20px 80px rgba(0,0,0,0.45);
+      cursor: default;
+    }
+    .modal-title {
+      color: #fffdf8;
+      text-align: center;
+      font-weight: 800;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    }
+    .close-button {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      min-width: 44px;
+      min-height: 44px;
+      border: 1px solid rgba(255,255,255,0.32);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      color: white;
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    @media (max-width: 720px) {
+      .header-inner { align-items: flex-start; flex-direction: column; }
+      .actions { justify-content: flex-start; }
+      main { padding-inline: 14px; }
+      .shot-grid { grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); }
+      .shot-button img { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>Native Full Flow Evidence</h1>
+        <p class="subtitle">Small previews. Click any screenshot to zoom; click outside the image to close.</p>
+      </div>
+      <nav class="actions" aria-label="Evidence links">
+        <a class="pill" href="#step-01">Start</a>
+        <a class="pill" href="#step-08">Consent</a>
+        <a class="pill" href="#step-17">Payment</a>
+        <a class="pill" href="#step-24">Build Label</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="summary" aria-label="Run summary">
+      <div class="summary-card"><h2>Android Native</h2><p>Passed full flow on Pilates_API_36. 28 screenshots.</p></div>
+      <div class="summary-card"><h2>iOS Native</h2><p>Passed full flow on iPhone 17 Pro, iOS 26.5. 28 screenshots.</p></div>
+      <div class="summary-card"><h2>iOS Expo Go Fallback</h2><p>Passed fallback comparison flow on iPhone 16 Pro, iOS 18.2. 28 screenshots.</p></div>
+      <div class="summary-card"><h2>Backend</h2><p>Local testing API on port 4000, health gated as testing/postgres.</p></div>
+    </section>
+    <section class="summary-card" style="margin-bottom:16px">
+      <h2>Logs</h2>
+      <ul class="log-list">
+        <li><a href="android/android-build.log">Android build</a></li>
+        <li><a href="android/android-full-flow-evidence-final3.log">Android final flow</a></li>
+        <li><a href="ios/ios-native-build-after-ios26.log">iOS native build after runtime install</a></li>
+        <li><a href="ios/ios-native-full-flow-evidence.log">iOS native final flow</a></li>
+        <li><a href="ios/ios-expo-go-full-flow-evidence.log">iOS Expo Go fallback flow</a></li>
+      </ul>
+    </section>
+    <section class="step" id="step-01">
+  <div class="step-head"><span class="step-num">01</span><h2>Onboarding welcome</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-01-onboarding-welcome.png" data-title="Onboarding welcome - Android native" aria-label="Zoom Onboarding welcome screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-01-onboarding-welcome.png" alt="Android native - Onboarding welcome" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-01-onboarding-welcome.png" data-title="Onboarding welcome - iOS native" aria-label="Zoom Onboarding welcome screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-01-onboarding-welcome.png" alt="iOS native - Onboarding welcome" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-01-onboarding-welcome.png" data-title="Onboarding welcome - iOS Expo Go fallback" aria-label="Zoom Onboarding welcome screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-01-onboarding-welcome.png" alt="iOS Expo Go fallback - Onboarding welcome" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-02">
+  <div class="step-head"><span class="step-num">02</span><h2>Onboarding practice</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-02-onboarding-practice.png" data-title="Onboarding practice - Android native" aria-label="Zoom Onboarding practice screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-02-onboarding-practice.png" alt="Android native - Onboarding practice" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-02-onboarding-practice.png" data-title="Onboarding practice - iOS native" aria-label="Zoom Onboarding practice screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-02-onboarding-practice.png" alt="iOS native - Onboarding practice" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-02-onboarding-practice.png" data-title="Onboarding practice - iOS Expo Go fallback" aria-label="Zoom Onboarding practice screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-02-onboarding-practice.png" alt="iOS Expo Go fallback - Onboarding practice" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-03">
+  <div class="step-head"><span class="step-num">03</span><h2>Onboarding wallet</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-03-onboarding-wallet.png" data-title="Onboarding wallet - Android native" aria-label="Zoom Onboarding wallet screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-03-onboarding-wallet.png" alt="Android native - Onboarding wallet" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-03-onboarding-wallet.png" data-title="Onboarding wallet - iOS native" aria-label="Zoom Onboarding wallet screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-03-onboarding-wallet.png" alt="iOS native - Onboarding wallet" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-03-onboarding-wallet.png" data-title="Onboarding wallet - iOS Expo Go fallback" aria-label="Zoom Onboarding wallet screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-03-onboarding-wallet.png" alt="iOS Expo Go fallback - Onboarding wallet" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-04">
+  <div class="step-head"><span class="step-num">04</span><h2>Phone empty</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-04-phone-empty.png" data-title="Phone empty - Android native" aria-label="Zoom Phone empty screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-04-phone-empty.png" alt="Android native - Phone empty" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-04-phone-empty.png" data-title="Phone empty - iOS native" aria-label="Zoom Phone empty screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-04-phone-empty.png" alt="iOS native - Phone empty" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-04-phone-empty.png" data-title="Phone empty - iOS Expo Go fallback" aria-label="Zoom Phone empty screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-04-phone-empty.png" alt="iOS Expo Go fallback - Phone empty" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-05">
+  <div class="step-head"><span class="step-num">05</span><h2>Phone keyboard filled</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-05-phone-keyboard-filled.png" data-title="Phone keyboard filled - Android native" aria-label="Zoom Phone keyboard filled screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-05-phone-keyboard-filled.png" alt="Android native - Phone keyboard filled" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-05-phone-keyboard-filled.png" data-title="Phone keyboard filled - iOS native" aria-label="Zoom Phone keyboard filled screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-05-phone-keyboard-filled.png" alt="iOS native - Phone keyboard filled" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-05-phone-keyboard-filled.png" data-title="Phone keyboard filled - iOS Expo Go fallback" aria-label="Zoom Phone keyboard filled screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-05-phone-keyboard-filled.png" alt="iOS Expo Go fallback - Phone keyboard filled" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-05b">
+  <div class="step-head"><span class="step-num">05b</span><h2>Phone filled</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-05b-phone-filled.png" data-title="Phone filled - Android native" aria-label="Zoom Phone filled screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-05b-phone-filled.png" alt="Android native - Phone filled" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-05b-phone-filled.png" data-title="Phone filled - iOS native" aria-label="Zoom Phone filled screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-05b-phone-filled.png" alt="iOS native - Phone filled" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-05b-phone-filled.png" data-title="Phone filled - iOS Expo Go fallback" aria-label="Zoom Phone filled screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-05b-phone-filled.png" alt="iOS Expo Go fallback - Phone filled" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-06">
+  <div class="step-head"><span class="step-num">06</span><h2>OTP empty</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-06-otp-empty.png" data-title="OTP empty - Android native" aria-label="Zoom OTP empty screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-06-otp-empty.png" alt="Android native - OTP empty" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-06-otp-empty.png" data-title="OTP empty - iOS native" aria-label="Zoom OTP empty screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-06-otp-empty.png" alt="iOS native - OTP empty" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-06-otp-empty.png" data-title="OTP empty - iOS Expo Go fallback" aria-label="Zoom OTP empty screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-06-otp-empty.png" alt="iOS Expo Go fallback - OTP empty" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-07">
+  <div class="step-head"><span class="step-num">07</span><h2>OTP keyboard filled</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-07-otp-keyboard-filled.png" data-title="OTP keyboard filled - Android native" aria-label="Zoom OTP keyboard filled screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-07-otp-keyboard-filled.png" alt="Android native - OTP keyboard filled" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-07-otp-keyboard-filled.png" data-title="OTP keyboard filled - iOS native" aria-label="Zoom OTP keyboard filled screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-07-otp-keyboard-filled.png" alt="iOS native - OTP keyboard filled" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-07-otp-keyboard-filled.png" data-title="OTP keyboard filled - iOS Expo Go fallback" aria-label="Zoom OTP keyboard filled screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-07-otp-keyboard-filled.png" alt="iOS Expo Go fallback - OTP keyboard filled" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-07b">
+  <div class="step-head"><span class="step-num">07b</span><h2>OTP filled</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-07b-otp-filled.png" data-title="OTP filled - Android native" aria-label="Zoom OTP filled screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-07b-otp-filled.png" alt="Android native - OTP filled" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-07b-otp-filled.png" data-title="OTP filled - iOS native" aria-label="Zoom OTP filled screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-07b-otp-filled.png" alt="iOS native - OTP filled" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-07b-otp-filled.png" data-title="OTP filled - iOS Expo Go fallback" aria-label="Zoom OTP filled screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-07b-otp-filled.png" alt="iOS Expo Go fallback - OTP filled" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-08">
+  <div class="step-head"><span class="step-num">08</span><h2>Consent</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-08-consent.png" data-title="Consent - Android native" aria-label="Zoom Consent screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-08-consent.png" alt="Android native - Consent" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-08-consent.png" data-title="Consent - iOS native" aria-label="Zoom Consent screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-08-consent.png" alt="iOS native - Consent" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-08-consent.png" data-title="Consent - iOS Expo Go fallback" aria-label="Zoom Consent screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-08-consent.png" alt="iOS Expo Go fallback - Consent" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-09">
+  <div class="step-head"><span class="step-num">09</span><h2>Home initial</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-09-home-initial.png" data-title="Home initial - Android native" aria-label="Zoom Home initial screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-09-home-initial.png" alt="Android native - Home initial" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-09-home-initial.png" data-title="Home initial - iOS native" aria-label="Zoom Home initial screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-09-home-initial.png" alt="iOS native - Home initial" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-09-home-initial.png" data-title="Home initial - iOS Expo Go fallback" aria-label="Zoom Home initial screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-09-home-initial.png" alt="iOS Expo Go fallback - Home initial" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-10">
+  <div class="step-head"><span class="step-num">10</span><h2>Schedule</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-10-schedule.png" data-title="Schedule - Android native" aria-label="Zoom Schedule screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-10-schedule.png" alt="Android native - Schedule" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-10-schedule.png" data-title="Schedule - iOS native" aria-label="Zoom Schedule screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-10-schedule.png" alt="iOS native - Schedule" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-10-schedule.png" data-title="Schedule - iOS Expo Go fallback" aria-label="Zoom Schedule screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-10-schedule.png" alt="iOS Expo Go fallback - Schedule" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-11">
+  <div class="step-head"><span class="step-num">11</span><h2>Class detail</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-11-class-detail.png" data-title="Class detail - Android native" aria-label="Zoom Class detail screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-11-class-detail.png" alt="Android native - Class detail" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-11-class-detail.png" data-title="Class detail - iOS native" aria-label="Zoom Class detail screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-11-class-detail.png" alt="iOS native - Class detail" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-11-class-detail.png" data-title="Class detail - iOS Expo Go fallback" aria-label="Zoom Class detail screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-11-class-detail.png" alt="iOS Expo Go fallback - Class detail" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-12">
+  <div class="step-head"><span class="step-num">12</span><h2>R2 selected</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-12-class-detail-r2-selected.png" data-title="R2 selected - Android native" aria-label="Zoom R2 selected screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-12-class-detail-r2-selected.png" alt="Android native - R2 selected" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-12-class-detail-r2-selected.png" data-title="R2 selected - iOS native" aria-label="Zoom R2 selected screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-12-class-detail-r2-selected.png" alt="iOS native - R2 selected" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-12-class-detail-r2-selected.png" data-title="R2 selected - iOS Expo Go fallback" aria-label="Zoom R2 selected screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-12-class-detail-r2-selected.png" alt="iOS Expo Go fallback - R2 selected" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-13">
+  <div class="step-head"><span class="step-num">13</span><h2>Booking confirmed</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-13-booking-confirmed.png" data-title="Booking confirmed - Android native" aria-label="Zoom Booking confirmed screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-13-booking-confirmed.png" alt="Android native - Booking confirmed" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-13-booking-confirmed.png" data-title="Booking confirmed - iOS native" aria-label="Zoom Booking confirmed screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-13-booking-confirmed.png" alt="iOS native - Booking confirmed" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-13-booking-confirmed.png" data-title="Booking confirmed - iOS Expo Go fallback" aria-label="Zoom Booking confirmed screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-13-booking-confirmed.png" alt="iOS Expo Go fallback - Booking confirmed" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-14">
+  <div class="step-head"><span class="step-num">14</span><h2>Bookings confirmed</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-14-bookings-confirmed.png" data-title="Bookings confirmed - Android native" aria-label="Zoom Bookings confirmed screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-14-bookings-confirmed.png" alt="Android native - Bookings confirmed" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-14-bookings-confirmed.png" data-title="Bookings confirmed - iOS native" aria-label="Zoom Bookings confirmed screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-14-bookings-confirmed.png" alt="iOS native - Bookings confirmed" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-14-bookings-confirmed.png" data-title="Bookings confirmed - iOS Expo Go fallback" aria-label="Zoom Bookings confirmed screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-14-bookings-confirmed.png" alt="iOS Expo Go fallback - Bookings confirmed" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-15">
+  <div class="step-head"><span class="step-num">15</span><h2>Wallet after booking</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-15-wallet-balance-after-booking.png" data-title="Wallet after booking - Android native" aria-label="Zoom Wallet after booking screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-15-wallet-balance-after-booking.png" alt="Android native - Wallet after booking" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-15-wallet-balance-after-booking.png" data-title="Wallet after booking - iOS native" aria-label="Zoom Wallet after booking screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-15-wallet-balance-after-booking.png" alt="iOS native - Wallet after booking" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-15-wallet-balance-after-booking.png" data-title="Wallet after booking - iOS Expo Go fallback" aria-label="Zoom Wallet after booking screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-15-wallet-balance-after-booking.png" alt="iOS Expo Go fallback - Wallet after booking" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-16">
+  <div class="step-head"><span class="step-num">16</span><h2>Monthly package</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-16-wallet-monthly-package.png" data-title="Monthly package - Android native" aria-label="Zoom Monthly package screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-16-wallet-monthly-package.png" alt="Android native - Monthly package" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-16-wallet-monthly-package.png" data-title="Monthly package - iOS native" aria-label="Zoom Monthly package screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-16-wallet-monthly-package.png" alt="iOS native - Monthly package" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-16-wallet-monthly-package.png" data-title="Monthly package - iOS Expo Go fallback" aria-label="Zoom Monthly package screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-16-wallet-monthly-package.png" alt="iOS Expo Go fallback - Monthly package" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-17">
+  <div class="step-head"><span class="step-num">17</span><h2>Payment pending</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-17-payment-pending.png" data-title="Payment pending - Android native" aria-label="Zoom Payment pending screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-17-payment-pending.png" alt="Android native - Payment pending" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-17-payment-pending.png" data-title="Payment pending - iOS native" aria-label="Zoom Payment pending screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-17-payment-pending.png" alt="iOS native - Payment pending" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-17-payment-pending.png" data-title="Payment pending - iOS Expo Go fallback" aria-label="Zoom Payment pending screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-17-payment-pending.png" alt="iOS Expo Go fallback - Payment pending" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-18">
+  <div class="step-head"><span class="step-num">18</span><h2>Payment received</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-18-payment-received.png" data-title="Payment received - Android native" aria-label="Zoom Payment received screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-18-payment-received.png" alt="Android native - Payment received" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-18-payment-received.png" data-title="Payment received - iOS native" aria-label="Zoom Payment received screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-18-payment-received.png" alt="iOS native - Payment received" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-18-payment-received.png" data-title="Payment received - iOS Expo Go fallback" aria-label="Zoom Payment received screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-18-payment-received.png" alt="iOS Expo Go fallback - Payment received" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-19">
+  <div class="step-head"><span class="step-num">19</span><h2>Wallet after payment</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-19-wallet-balance-after-payment.png" data-title="Wallet after payment - Android native" aria-label="Zoom Wallet after payment screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-19-wallet-balance-after-payment.png" alt="Android native - Wallet after payment" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-19-wallet-balance-after-payment.png" data-title="Wallet after payment - iOS native" aria-label="Zoom Wallet after payment screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-19-wallet-balance-after-payment.png" alt="iOS native - Wallet after payment" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-19-wallet-balance-after-payment.png" data-title="Wallet after payment - iOS Expo Go fallback" aria-label="Zoom Wallet after payment screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-19-wallet-balance-after-payment.png" alt="iOS Expo Go fallback - Wallet after payment" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-20">
+  <div class="step-head"><span class="step-num">20</span><h2>Inbox proofs</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-20-inbox-proofs.png" data-title="Inbox proofs - Android native" aria-label="Zoom Inbox proofs screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-20-inbox-proofs.png" alt="Android native - Inbox proofs" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-20-inbox-proofs.png" data-title="Inbox proofs - iOS native" aria-label="Zoom Inbox proofs screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-20-inbox-proofs.png" alt="iOS native - Inbox proofs" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-20-inbox-proofs.png" data-title="Inbox proofs - iOS Expo Go fallback" aria-label="Zoom Inbox proofs screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-20-inbox-proofs.png" alt="iOS Expo Go fallback - Inbox proofs" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-21">
+  <div class="step-head"><span class="step-num">21</span><h2>Bookings proof after payment</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-21-bookings-proof-after-payment.png" data-title="Bookings proof after payment - Android native" aria-label="Zoom Bookings proof after payment screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-21-bookings-proof-after-payment.png" alt="Android native - Bookings proof after payment" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-21-bookings-proof-after-payment.png" data-title="Bookings proof after payment - iOS native" aria-label="Zoom Bookings proof after payment screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-21-bookings-proof-after-payment.png" alt="iOS native - Bookings proof after payment" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-21-bookings-proof-after-payment.png" data-title="Bookings proof after payment - iOS Expo Go fallback" aria-label="Zoom Bookings proof after payment screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-21-bookings-proof-after-payment.png" alt="iOS Expo Go fallback - Bookings proof after payment" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-22">
+  <div class="step-head"><span class="step-num">22</span><h2>Home after payment</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-22-home-after-payment.png" data-title="Home after payment - Android native" aria-label="Zoom Home after payment screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-22-home-after-payment.png" alt="Android native - Home after payment" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-22-home-after-payment.png" data-title="Home after payment - iOS native" aria-label="Zoom Home after payment screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-22-home-after-payment.png" alt="iOS native - Home after payment" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-22-home-after-payment.png" data-title="Home after payment - iOS Expo Go fallback" aria-label="Zoom Home after payment screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-22-home-after-payment.png" alt="iOS Expo Go fallback - Home after payment" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-23">
+  <div class="step-head"><span class="step-num">23</span><h2>Account top</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-23-account-top.png" data-title="Account top - Android native" aria-label="Zoom Account top screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-23-account-top.png" alt="Android native - Account top" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-23-account-top.png" data-title="Account top - iOS native" aria-label="Zoom Account top screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-23-account-top.png" alt="iOS native - Account top" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-23-account-top.png" data-title="Account top - iOS Expo Go fallback" aria-label="Zoom Account top screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-23-account-top.png" alt="iOS Expo Go fallback - Account top" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-24">
+  <div class="step-head"><span class="step-num">24</span><h2>Account build label</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-24-account-build-label.png" data-title="Account build label - Android native" aria-label="Zoom Account build label screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-24-account-build-label.png" alt="Android native - Account build label" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-24-account-build-label.png" data-title="Account build label - iOS native" aria-label="Zoom Account build label screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-24-account-build-label.png" alt="iOS native - Account build label" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-24-account-build-label.png" data-title="Account build label - iOS Expo Go fallback" aria-label="Zoom Account build label screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-24-account-build-label.png" alt="iOS Expo Go fallback - Account build label" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-25">
+  <div class="step-head"><span class="step-num">25</span><h2>Account sign out visible</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-25-account-sign-out-visible.png" data-title="Account sign out visible - Android native" aria-label="Zoom Account sign out visible screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-25-account-sign-out-visible.png" alt="Android native - Account sign out visible" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-25-account-sign-out-visible.png" data-title="Account sign out visible - iOS native" aria-label="Zoom Account sign out visible screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-25-account-sign-out-visible.png" alt="iOS native - Account sign out visible" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-25-account-sign-out-visible.png" data-title="Account sign out visible - iOS Expo Go fallback" aria-label="Zoom Account sign out visible screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-25-account-sign-out-visible.png" alt="iOS Expo Go fallback - Account sign out visible" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="step" id="step-26">
+  <div class="step-head"><span class="step-num">26</span><h2>Logged out phone</h2></div>
+  <div class="shot-grid">
+    <figure class="shot-card green">
+      <button class="shot-button" type="button" data-full="screenshots/android/screenshots/android-26-logged-out-phone.png" data-title="Logged out phone - Android native" aria-label="Zoom Logged out phone screenshot for Android native">
+        <img src="screenshots/android/screenshots/android-26-logged-out-phone.png" alt="Android native - Logged out phone" loading="lazy">
+      </button>
+      <figcaption><strong>Android native</strong><span>Pilates_API_36</span></figcaption>
+    </figure>
+    <figure class="shot-card blue">
+      <button class="shot-button" type="button" data-full="screenshots/ios-native/screenshots/ios-native-26-logged-out-phone.png" data-title="Logged out phone - iOS native" aria-label="Zoom Logged out phone screenshot for iOS native">
+        <img src="screenshots/ios-native/screenshots/ios-native-26-logged-out-phone.png" alt="iOS native - Logged out phone" loading="lazy">
+      </button>
+      <figcaption><strong>iOS native</strong><span>iPhone 17 Pro, iOS 26.5</span></figcaption>
+    </figure>
+    <figure class="shot-card amber">
+      <button class="shot-button" type="button" data-full="screenshots/ios-expo/screenshots/ios-expo-26-logged-out-phone.png" data-title="Logged out phone - iOS Expo Go fallback" aria-label="Zoom Logged out phone screenshot for iOS Expo Go fallback">
+        <img src="screenshots/ios-expo/screenshots/ios-expo-26-logged-out-phone.png" alt="iOS Expo Go fallback - Logged out phone" loading="lazy">
+      </button>
+      <figcaption><strong>iOS Expo Go fallback</strong><span>iPhone 16 Pro, iOS 18.2</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+  </main>
+  <div class="modal" id="image-modal" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button class="close-button" type="button" aria-label="Close image preview">×</button>
+    <div class="modal-panel">
+      <div class="modal-title" id="modal-title"></div>
+      <img id="modal-image" alt="">
+    </div>
+  </div>
+  <script>
+    const modal = document.getElementById('image-modal');
+    const modalImage = document.getElementById('modal-image');
+    const modalTitle = document.getElementById('modal-title');
+    const closeButton = document.querySelector('.close-button');
+    let lastFocused = null;
+
+    function openModal(src, title) {
+      lastFocused = document.activeElement;
+      modalImage.src = src;
+      modalImage.alt = title;
+      modalTitle.textContent = title;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      closeButton.focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      modalImage.removeAttribute('src');
+      document.body.style.overflow = '';
+      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+    }
+
+    document.querySelectorAll('.shot-button').forEach((button) => {
+      button.addEventListener('click', () => openModal(button.dataset.full, button.dataset.title));
+    });
+
+    closeButton.addEventListener('click', closeModal);
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+appId: com.lumenpilates.testing
+---
+
+- launchApp
+
+- extendedWaitUntil:
+    visible: "A calmer way to book reformer classes"
+    timeout: 30000
+- takeScreenshot: android-01-onboarding-welcome
+- tapOn:
+    id: "onboarding-primary-button"
+
+- extendedWaitUntil:
+    visible: "Practice built around core, posture, and breath"
+    timeout: 5000
+- takeScreenshot: android-02-onboarding-practice
+- tapOn:
+    id: "onboarding-primary-button"
+
+- extendedWaitUntil:
+    visible: "Wallet, bookings, and Inbox stay connected"
+    timeout: 5000
+- takeScreenshot: android-03-onboarding-wallet
+- tapOn:
+    id: "onboarding-primary-button"
+
+- extendedWaitUntil:
+    visible: "Continue with your mobile number"
+    timeout: 5000
+- takeScreenshot: android-04-phone-empty
+- tapOn:
+    id: "phone-input"
+- inputText: "901234567"
+- takeScreenshot: android-05-phone-keyboard-filled
+- hideKeyboard
+- takeScreenshot: android-05b-phone-filled
+- tapOn:
+    id: "auth-continue-button"
+
+- extendedWaitUntil:
+    visible: "Enter your 6-digit code"
+    timeout: 5000
+- takeScreenshot: android-06-otp-empty
+- tapOn:
+    id: "otp-input"
+- inputText: "123456"
+- takeScreenshot: android-07-otp-keyboard-filled
+- hideKeyboard
+- takeScreenshot: android-07b-otp-filled
+- tapOn:
+    id: "otp-verify-button"
+
+- extendedWaitUntil:
+    visible: "Before booking"
+    timeout: 5000
+    optional: true
+- takeScreenshot: android-08-consent
+- tapOn:
+    id: "accept-consent-button"
+    optional: true
+
+- extendedWaitUntil:
+    visible: "Good evening, Linh Anh"
+    timeout: 10000
+- assertVisible: "8 credits"
+- takeScreenshot: android-09-home-initial
+
+- tapOn:
+    id: "tab-schedule"
+- extendedWaitUntil:
+    visible:
+      id: "class-card-cls-1"
+    timeout: 5000
+- takeScreenshot: android-10-schedule
+- tapOn:
+    id: "class-card-cls-1"
+
+- extendedWaitUntil:
+    visible: "An Nguyen"
+    timeout: 3000
+- takeScreenshot: android-11-class-detail
+- tapOn:
+    id: "spot-R2"
+- takeScreenshot: android-12-class-detail-r2-selected
+- tapOn:
+    id: "book-class-button"
+
+- extendedWaitUntil:
+    visible: "Booking confirmed"
+    timeout: 5000
+- assertVisible: "Morning Alignment"
+- assertVisible: "07:30, Studio A, spot R2. 1 credit has been deducted from your wallet."
+- takeScreenshot: android-13-booking-confirmed
+
+- tapOn:
+    text: "View bookings"
+- extendedWaitUntil:
+    visible: "Bookings"
+    timeout: 3000
+- assertVisible: "Morning Alignment"
+- assertVisible: "Confirmed"
+- takeScreenshot: android-14-bookings-confirmed
+
+- tapOn:
+    id: "tab-wallet"
+- extendedWaitUntil:
+    visible: "7 credits"
+    timeout: 5000
+- takeScreenshot: android-15-wallet-balance-after-booking
+- scrollUntilVisible:
+    element:
+      id: "package-buy-pkg-monthly"
+    direction: DOWN
+    centerElement: true
+- takeScreenshot: android-16-wallet-monthly-package
+- tapOn:
+    id: "package-buy-pkg-monthly"
+
+- extendedWaitUntil:
+    visible: "VietQR payment"
+    timeout: 10000
+- assertVisible: "2,700,000 VND"
+- assertVisible: "Pending payment"
+- takeScreenshot: android-17-payment-pending
+- tapOn:
+    id: "payment-primary-button"
+
+- extendedWaitUntil:
+    visible: "Payment received"
+    timeout: 10000
+- takeScreenshot: android-18-payment-received
+- tapOn:
+    id: "payment-primary-button"
+
+- extendedWaitUntil:
+    visible: "19 credits"
+    timeout: 10000
+- takeScreenshot: android-19-wallet-balance-after-payment
+
+- tapOn:
+    id: "tab-inbox"
+- extendedWaitUntil:
+    visible: "Inbox"
+    timeout: 3000
+- assertVisible: "2,700,000 VND received for Monthly Ritual. 12 credits added."
+- assertVisible: "Morning Alignment, 07:30, Studio A, spot R2. 1 credit deducted."
+- takeScreenshot: android-20-inbox-proofs
+
+- tapOn:
+    id: "tab-bookings"
+- assertVisible: "Morning Alignment"
+- assertVisible: "Confirmed"
+- takeScreenshot: android-21-bookings-proof-after-payment
+
+- tapOn:
+    id: "tab-home"
+- assertVisible: "19 credits"
+- takeScreenshot: android-22-home-after-payment
+
+- tapOn:
+    id: "qa-account-button"
+- extendedWaitUntil:
+    visible: "Linh Anh"
+    timeout: 5000
+- assertVisible: "Consent: Accepted"
+- takeScreenshot: android-23-account-top
+- scrollUntilVisible:
+    element:
+      text: "Build android-native-local-api-4000-mvp"
+    direction: DOWN
+- assertVisible: "Build android-native-local-api-4000-mvp"
+- takeScreenshot: android-24-account-build-label
+- scrollUntilVisible:
+    element:
+      id: "sign-out-button"
+    direction: UP
+    centerElement: true
+- takeScreenshot: android-25-account-sign-out-visible
+- tapOn:
+    id: "sign-out-button"
+
+- extendedWaitUntil:
+    visible: "Continue with your mobile number"
+    timeout: 5000
+- takeScreenshot: android-26-logged-out-phone

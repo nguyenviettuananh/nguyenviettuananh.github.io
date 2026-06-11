@@ -1,0 +1,187 @@
+appId: com.lumenpilates.testing
+---
+
+- launchApp
+
+- extendedWaitUntil:
+    visible: "A calmer way to book reformer classes"
+    timeout: 30000
+- takeScreenshot: ios-native-01-onboarding-welcome
+- tapOn:
+    id: "onboarding-primary-button"
+
+- extendedWaitUntil:
+    visible: "Practice built around core, posture, and breath"
+    timeout: 5000
+- takeScreenshot: ios-native-02-onboarding-practice
+- tapOn:
+    id: "onboarding-primary-button"
+
+- extendedWaitUntil:
+    visible: "Wallet, bookings, and Inbox stay connected"
+    timeout: 5000
+- takeScreenshot: ios-native-03-onboarding-wallet
+- tapOn:
+    id: "onboarding-primary-button"
+
+- extendedWaitUntil:
+    visible: "Continue with your mobile number"
+    timeout: 5000
+- takeScreenshot: ios-native-04-phone-empty
+- tapOn:
+    id: "phone-input"
+- setClipboard: "0901234567"
+- pasteText
+- takeScreenshot: ios-native-05-phone-keyboard-filled
+- tapOn:
+    text: "Done"
+- takeScreenshot: ios-native-05b-phone-filled
+- tapOn:
+    id: "auth-continue-button"
+
+- extendedWaitUntil:
+    visible: "Enter your 6-digit code"
+    timeout: 5000
+- takeScreenshot: ios-native-06-otp-empty
+- tapOn:
+    id: "otp-input"
+- setClipboard: "123456"
+- pasteText
+- takeScreenshot: ios-native-07-otp-keyboard-filled
+- tapOn:
+    text: "Done"
+- takeScreenshot: ios-native-07b-otp-filled
+- tapOn:
+    id: "otp-verify-button"
+
+- extendedWaitUntil:
+    visible: "Before booking"
+    timeout: 5000
+- takeScreenshot: ios-native-08-consent
+- tapOn:
+    id: "accept-consent-button"
+
+- extendedWaitUntil:
+    visible: "Good evening, Linh Anh"
+    timeout: 10000
+- assertVisible: "8 credits"
+- takeScreenshot: ios-native-09-home-initial
+
+- tapOn:
+    id: "tab-schedule"
+- extendedWaitUntil:
+    visible:
+      id: "class-card-cls-1"
+    timeout: 5000
+- takeScreenshot: ios-native-10-schedule
+- tapOn:
+    id: "class-card-cls-1"
+
+- extendedWaitUntil:
+    visible: "An Nguyen"
+    timeout: 3000
+- takeScreenshot: ios-native-11-class-detail
+- tapOn:
+    id: "spot-R2"
+- takeScreenshot: ios-native-12-class-detail-r2-selected
+- tapOn:
+    id: "book-class-button"
+
+- extendedWaitUntil:
+    visible: "Booking confirmed"
+    timeout: 5000
+- assertVisible: "Morning Alignment"
+- assertVisible: "07:30, Studio A, spot R2. 1 credit has been deducted from your wallet."
+- takeScreenshot: ios-native-13-booking-confirmed
+
+- tapOn:
+    text: "View bookings"
+- extendedWaitUntil:
+    visible: "Bookings"
+    timeout: 3000
+- assertVisible: "Morning Alignment"
+- assertVisible: "Confirmed"
+- takeScreenshot: ios-native-14-bookings-confirmed
+
+- tapOn:
+    id: "tab-wallet"
+- extendedWaitUntil:
+    visible: "7 credits"
+    timeout: 5000
+- takeScreenshot: ios-native-15-wallet-balance-after-booking
+- scrollUntilVisible:
+    element:
+      id: "package-buy-pkg-monthly"
+    direction: DOWN
+    centerElement: true
+- takeScreenshot: ios-native-16-wallet-monthly-package
+- tapOn:
+    id: "package-buy-pkg-monthly"
+
+- extendedWaitUntil:
+    visible: "VietQR payment"
+    timeout: 10000
+- assertVisible: "2,700,000 VND"
+- assertVisible: "Pending payment"
+- takeScreenshot: ios-native-17-payment-pending
+- tapOn:
+    id: "payment-primary-button"
+
+- extendedWaitUntil:
+    visible: "Payment received"
+    timeout: 10000
+- takeScreenshot: ios-native-18-payment-received
+- tapOn:
+    id: "payment-primary-button"
+
+- extendedWaitUntil:
+    visible: "19 credits"
+    timeout: 10000
+- takeScreenshot: ios-native-19-wallet-balance-after-payment
+
+- tapOn:
+    id: "tab-inbox"
+- extendedWaitUntil:
+    visible: "Inbox"
+    timeout: 3000
+- assertVisible: "2,700,000 VND received for Monthly Ritual. 12 credits added."
+- assertVisible: "Morning Alignment, 07:30, Studio A, spot R2. 1 credit deducted."
+- takeScreenshot: ios-native-20-inbox-proofs
+
+- tapOn:
+    id: "tab-bookings"
+- assertVisible: "Morning Alignment"
+- assertVisible: "Confirmed"
+- takeScreenshot: ios-native-21-bookings-proof-after-payment
+
+- tapOn:
+    id: "tab-home"
+- assertVisible: "19 credits"
+- takeScreenshot: ios-native-22-home-after-payment
+
+- tapOn:
+    id: "qa-account-button"
+- extendedWaitUntil:
+    visible: "Linh Anh"
+    timeout: 5000
+- assertVisible: "Consent: Accepted"
+- takeScreenshot: ios-native-23-account-top
+- scrollUntilVisible:
+    element:
+      text: "Build ios-native-local-api-4000-mvp"
+    direction: DOWN
+- assertVisible: "Build ios-native-local-api-4000-mvp"
+- takeScreenshot: ios-native-24-account-build-label
+- scrollUntilVisible:
+    element:
+      id: "sign-out-button"
+    direction: UP
+    centerElement: true
+- takeScreenshot: ios-native-25-account-sign-out-visible
+- tapOn:
+    id: "sign-out-button"
+
+- extendedWaitUntil:
+    visible: "Continue with your mobile number"
+    timeout: 5000
+- takeScreenshot: ios-native-26-logged-out-phone

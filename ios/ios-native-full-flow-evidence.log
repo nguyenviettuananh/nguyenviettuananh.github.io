@@ -1,0 +1,94 @@
+Running on iPhone 17 Pro - iOS 26.5 - 62BB98A4-EFD7-48D3-B5FF-87002A3BE014
+ > Flow ios-native-full-flow-evidence
+Launch app "com.lumenpilates.testing"... COMPLETED
+Assert that "A calmer way to book reformer classes" is visible... COMPLETED
+Take screenshot ios-native-01-onboarding-welcome... COMPLETED
+Tap on id: onboarding-primary-button... COMPLETED
+Assert that "Practice built around core, posture, and breath" is visible... COMPLETED
+Take screenshot ios-native-02-onboarding-practice... COMPLETED
+Tap on id: onboarding-primary-button... COMPLETED
+Assert that "Wallet, bookings, and Inbox stay connected" is visible... COMPLETED
+Take screenshot ios-native-03-onboarding-wallet... COMPLETED
+Tap on id: onboarding-primary-button... COMPLETED
+Assert that "Continue with your mobile number" is visible... COMPLETED
+Take screenshot ios-native-04-phone-empty... COMPLETED
+Tap on id: phone-input... COMPLETED
+Set Maestro clipboard to 0901234567... COMPLETED
+Paste text... COMPLETED
+Take screenshot ios-native-05-phone-keyboard-filled... COMPLETED
+Tap on "Done"... COMPLETED
+Take screenshot ios-native-05b-phone-filled... COMPLETED
+Tap on id: auth-continue-button... COMPLETED
+Assert that "Enter your 6-digit code" is visible... COMPLETED
+Take screenshot ios-native-06-otp-empty... COMPLETED
+Tap on id: otp-input... COMPLETED
+Set Maestro clipboard to 123456... COMPLETED
+Paste text... COMPLETED
+Take screenshot ios-native-07-otp-keyboard-filled... COMPLETED
+Tap on "Done"... COMPLETED
+Take screenshot ios-native-07b-otp-filled... COMPLETED
+Tap on id: otp-verify-button... COMPLETED
+Assert that "Before booking" is visible... COMPLETED
+Take screenshot ios-native-08-consent... COMPLETED
+Tap on id: accept-consent-button... COMPLETED
+Assert that "Good evening, Linh Anh" is visible... COMPLETED
+Assert that "8 credits" is visible... COMPLETED
+Take screenshot ios-native-09-home-initial... COMPLETED
+Tap on id: tab-schedule... COMPLETED
+Assert that id: class-card-cls-1 is visible... COMPLETED
+Take screenshot ios-native-10-schedule... COMPLETED
+Tap on id: class-card-cls-1... COMPLETED
+Assert that "An Nguyen" is visible... COMPLETED
+Take screenshot ios-native-11-class-detail... COMPLETED
+Tap on id: spot-R2... COMPLETED
+Take screenshot ios-native-12-class-detail-r2-selected... COMPLETED
+Tap on id: book-class-button... COMPLETED
+Assert that "Booking confirmed" is visible... COMPLETED
+Assert that "Morning Alignment" is visible... COMPLETED
+Assert that "07:30, Studio A, spot R2. 1 credit has been deducted from your wallet." is visible... COMPLETED
+Take screenshot ios-native-13-booking-confirmed... COMPLETED
+Tap on "View bookings"... COMPLETED
+Assert that "Bookings" is visible... COMPLETED
+Assert that "Morning Alignment" is visible... COMPLETED
+Assert that "Confirmed" is visible... COMPLETED
+Take screenshot ios-native-14-bookings-confirmed... COMPLETED
+Tap on id: tab-wallet... COMPLETED
+Assert that "7 credits" is visible... COMPLETED
+Take screenshot ios-native-15-wallet-balance-after-booking... COMPLETED
+Scrolling DOWN until id: package-buy-pkg-monthly is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+Take screenshot ios-native-16-wallet-monthly-package... COMPLETED
+Tap on id: package-buy-pkg-monthly... COMPLETED
+Assert that "VietQR payment" is visible... COMPLETED
+Assert that "2,700,000 VND" is visible... COMPLETED
+Assert that "Pending payment" is visible... COMPLETED
+Take screenshot ios-native-17-payment-pending... COMPLETED
+Tap on id: payment-primary-button... COMPLETED
+Assert that "Payment received" is visible... COMPLETED
+Take screenshot ios-native-18-payment-received... COMPLETED
+Tap on id: payment-primary-button... COMPLETED
+Assert that "19 credits" is visible... COMPLETED
+Take screenshot ios-native-19-wallet-balance-after-payment... COMPLETED
+Tap on id: tab-inbox... COMPLETED
+Assert that "Inbox" is visible... COMPLETED
+Assert that "2,700,000 VND received for Monthly Ritual. 12 credits added." is visible... COMPLETED
+Assert that "Morning Alignment, 07:30, Studio A, spot R2. 1 credit deducted." is visible... COMPLETED
+Take screenshot ios-native-20-inbox-proofs... COMPLETED
+Tap on id: tab-bookings... COMPLETED
+Assert that "Morning Alignment" is visible... COMPLETED
+Assert that "Confirmed" is visible... COMPLETED
+Take screenshot ios-native-21-bookings-proof-after-payment... COMPLETED
+Tap on id: tab-home... COMPLETED
+Assert that "19 credits" is visible... COMPLETED
+Take screenshot ios-native-22-home-after-payment... COMPLETED
+Tap on id: qa-account-button... COMPLETED
+Assert that "Linh Anh" is visible... COMPLETED
+Assert that "Consent: Accepted" is visible... COMPLETED
+Take screenshot ios-native-23-account-top... COMPLETED
+Scrolling DOWN until "Build ios-native-local-api-4000-mvp" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Assert that "Build ios-native-local-api-4000-mvp" is visible... COMPLETED
+Take screenshot ios-native-24-account-build-label... COMPLETED
+Scrolling UP until id: sign-out-button is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+Take screenshot ios-native-25-account-sign-out-visible... COMPLETED
+Tap on id: sign-out-button... COMPLETED
+Assert that "Continue with your mobile number" is visible... COMPLETED
+Take screenshot ios-native-26-logged-out-phone... COMPLETED

@@ -1,0 +1,45 @@
+
+> vietnam-boutique-fitness-studio-os@0.1.0 testing:mobile:ios:native /Users/tuananh/my-working-space/os/pilates
+> pnpm --filter @pilates/mobile testing:ios:native
+
+
+> @pilates/mobile@1.0.0 testing:ios:native /Users/tuananh/my-working-space/os/pilates/apps/mobile
+> bash scripts/build-ios-native.sh
+
+- Clearing ios
+✔ Cleared ios code
+- Creating native directory (./ios)
+✔ Created native directory
+- Updating package.json
+✔ Updated package.json
+- Running prebuild
+✔ Finished prebuild
+- Installing CocoaPods...
+✔ Installed CocoaPods
+› Planning build
+
+› 0 error(s), and 0 warning(s)
+
+CommandError: Failed to build iOS project. "xcodebuild" exited with error code 70.
+To view more error logs, try building the app with Xcode directly, by opening /Users/tuananh/my-working-space/os/pilates/apps/mobile/ios/LumenPilates.xcworkspace.
+
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -workspace /Users/tuananh/my-working-space/os/pilates/apps/mobile/ios/LumenPilates.xcworkspace -configuration Debug -scheme LumenPilates -destination id=C7A3A868-3376-441C-B9F5-BA91720CE324 COCOAPODS_PARALLEL_CODE_SIGN=true COMPILER_INDEX_STORE_ENABLE=NO
+
+Build settings from command line:
+    COCOAPODS_PARALLEL_CODE_SIGN = true
+    COMPILER_INDEX_STORE_ENABLE = NO
+
+
+
+2026-06-09 15:23:43.371 xcodebuild[53207:2866824] Writing error result bundle to /var/folders/r2/v86sv1jd73l3qjttc2249wk40000gn/T/ResultBundle_2026-09-06_15-23-0043.xcresult
+xcodebuild: error: Unable to find a destination matching the provided destination specifier:
+		{ id:C7A3A868-3376-441C-B9F5-BA91720CE324 }
+
+	Ineligible destinations for the "LumenPilates" scheme:
+		{ platform:iOS, id:dvtdevice-DVTiPhonePlaceholder-iphoneos:placeholder, name:Any iOS Device, error:iOS 26.5 is not installed. Please download and install the platform from Xcode > Settings > Components. }
+Build logs written to /Users/tuananh/my-working-space/os/pilates/apps/mobile/.expo/xcodebuild.log
+/Users/tuananh/my-working-space/os/pilates/apps/mobile:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @pilates/mobile@1.0.0 testing:ios:native: `bash scripts/build-ios-native.sh`
+Exit status 1
+ ELIFECYCLE  Command failed with exit code 1.
